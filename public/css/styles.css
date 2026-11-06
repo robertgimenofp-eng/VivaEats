@@ -1,0 +1,753 @@
+
+/* ==========================================
+   VIVAEATS - HOME
+   ========================================== */
+
+/* 1. TIPOGRAFÍAS */
+@import url('https://fonts.googleapis.com/css2?family=Anybody:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap');
+
+/* 2. VARIABLES */
+:root {
+    --viva-orange: #ff6600;
+    --viva-red: #fd5000;
+    --viva-blue: #B8DEEF;
+    --viva-green: #82E0AA;
+
+    --viva-text: #333333;
+    --viva-muted: #666666;
+    --viva-white: #ffffff;
+
+    --font-title: 'Anybody', sans-serif;
+    --font-text: 'Open Sans', sans-serif;
+
+    --radius-card: 12px;
+    --radius-button: 8px;
+
+    --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* 3. CONFIGURACIÓN GENERAL */
+body {
+    font-family: var(--font-text);
+    color: var(--viva-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-title);
+    font-weight: 700;
+}
+
+.home-section {
+    padding: 70px 0;
+}
+
+/* 4. CARRUSEL PRINCIPAL */
+.hero-carousel {
+    position: relative;
+    margin-bottom: 110px !important;
+}
+
+.hero-carousel-item {
+    height: 550px;
+    position: relative;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Fondos de las diapositivas */
+.hero-carousel-item--one {
+    background-image: url('../img/fondo1.webp');
+}
+
+.hero-carousel-item--two {
+    background-image: url('../img/fondo2.webp');
+}
+
+/* Oscurecimiento de las imágenes */
+.hero-carousel-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.20);
+}
+
+/* Flechas del carrusel */
+.carousel-custom-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--viva-white);
+    border: none;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    padding: 0;
+    overflow: hidden;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.carousel-custom-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.arrow-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.4);
+    transition: transform 0.2s;
+}
+
+.mirror-x {
+    transform: scale(1.4) rotate(180deg);
+}
+
+/* 5. BUSCADOR SUPERPUESTO */
+.search-overlay {
+    position: absolute;
+    bottom: -55px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    max-width: 1100px;
+
+    z-index: 10;
+}
+
+.search-box {
+    background-color: var(--viva-white);
+    padding: 25px;
+    border-radius: var(--radius-card);
+    border: 1px solid #eeeeee;
+    box-shadow: var(--shadow-soft);
+}
+
+.search-title {
+    color: var(--viva-text);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.search-title span {
+    color: var(--viva-orange);
+}
+
+.search-description {
+    color: var(--viva-muted);
+    font-size: 0.9rem;
+}
+
+.search-input {
+    border: 1px solid var(--viva-orange) !important;
+    border-radius: 30px !important;
+    padding: 10px 45px 10px 20px !important;
+}
+
+.search-input:focus {
+    border-color: var(--viva-red) !important;
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12) !important;
+}
+
+.search-button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--viva-orange);
+    z-index: 5;
+}
+
+.search-button:hover {
+    color: var(--viva-red);
+}
+
+.search-city {
+    display: inline-block;
+    margin: 8px 3px 0;
+    padding: 5px 12px;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    color: var(--viva-muted);
+    font-size: 0.8rem;
+}
+
+/* 6. SECCIÓN CARACTERÍSTICAS */
+.features-section {
+    padding: 30px 0 70px;
+}
+
+.features-heading {
+    margin-bottom: 10px;
+}
+
+.features-subtitle {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: #212529;
+}
+
+.features-question {
+    color: #444444;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* Imágenes */
+.feature-img-wrapper {
+    position: relative;
+    margin-bottom: 35px;
+    border-radius: 15px;
+}
+
+.feature-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Iconos superpuestos */
+.feature-icon-box {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+.bg-viva-orange {
+    background-color: #fb5102;
+}
+
+.bg-viva-blue {
+    background-color: #80a5b3;
+}
+
+.viva-icon-svg {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.feature-title {
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+.feature-description {
+    color: var(--viva-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    padding: 0 8px;
+}
+
+/* 7. NEWSLETTER */
+.newsletter-section {
+    background-color: var(--viva-blue);
+    padding: 60px 0;
+}
+
+.newsletter-title {
+    color: var(--viva-text);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.newsletter-subtitle {
+    color: #444444;
+    font-size: 1.05rem;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.custom-label {
+    font-weight: 600;
+    color: var(--viva-text);
+}
+
+.asterisk {
+    color: #ec407a;
+    font-weight: bold;
+}
+
+.custom-input {
+    background-color: #fdfdfd;
+    border: 1px solid #eeeeee;
+    border-radius: 5px;
+    padding: 12px 15px;
+}
+
+.custom-input:focus {
+    border-color: var(--viva-orange);
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12);
+}
+
+.custom-prefix {
+    background-color: #fdfdfd;
+    border: 1px solid #eeeeee;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.help-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999999;
+    pointer-events: none;
+}
+
+.custom-check {
+    width: 18px;
+    height: 18px;
+    border-color: #333333;
+}
+
+.custom-check:checked {
+    background-color: var(--viva-orange);
+    border-color: var(--viva-orange);
+}
+
+/* Botón de enviar */
+.btn-submit-orange {
+    background-color: var(--viva-red);
+    color: white;
+    font-weight: 600;
+    padding: 12px 50px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn-submit-orange:hover {
+    background-color: #ca4000;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* 8. SECCIÓN APP */
+.app-section {
+    padding: 80px 0;
+    background-color: #fdfdfd;
+    overflow: hidden;
+}
+
+.phone-mockup {
+    max-width: 100%;
+    height: auto;
+}
+
+.phone-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.app-title {
+    color: var(--viva-text);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.app-subtitle {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: #222222;
+    margin-bottom: 30px;
+}
+
+.app-features-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.app-features-list li {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 15px;
+    color: #555555;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.list-icon {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+}
+
+.store-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.store-btn img {
+    height: 42px;
+    max-width: 150px;
+    transition: transform 0.2s ease;
+}
+
+.store-btn:hover img {
+    transform: translateY(-3px);
+}
+
+/* 9. RESPONSIVE */
+@media (max-width: 991px) {
+    .hero-carousel-item {
+        height: 450px;
+    }
+
+    .search-overlay {
+        width: 94%;
+    }
+
+    .search-title {
+        font-size: 1.25rem;
+    }
+
+    .app-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-carousel-item {
+        height: 350px;
+    }
+
+    .hero-carousel {
+        margin-bottom: 190px !important;
+    }
+
+    .search-overlay {
+        bottom: -160px;
+        width: 92%;
+    }
+
+    .search-box {
+        padding: 20px;
+    }
+
+    .features-section {
+        padding-top: 20px;
+    }
+
+    .features-heading {
+        font-size: 2rem;
+    }
+
+    .features-subtitle {
+        font-size: 1.15rem;
+    }
+
+    .newsletter-section {
+        padding: 45px 0;
+    }
+
+    .newsletter-title {
+        font-size: 1.4rem;
+    }
+
+    .app-section {
+        padding: 50px 0;
+    }
+
+    .app-title {
+        font-size: 1.9rem;
+    }
+
+    .app-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .store-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-carousel-item {
+        height: 280px;
+    }
+
+    .hero-carousel {
+        margin-bottom: 210px !important;
+    }
+
+    .search-overlay {
+        bottom: -180px;
+    }
+
+    .carousel-custom-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .feature-img {
+        height: 180px;
+    }
+
+    .btn-submit-orange {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   VIVAEATS - LISTADO DE PRODUCTOS
+========================================== */
+
+/* 1. CABECERA */
+
+.productos-page {
+    padding-top: 60px !important;
+    padding-bottom: 80px !important;
+}
+
+.productos-heading {
+    margin-bottom: 55px !important;
+}
+
+.productos-title {
+    font-size: 2.5rem;
+    color: var(--viva-text);
+    margin-bottom: 12px;
+}
+
+.productos-subtitle {
+    color: var(--viva-muted);
+    font-size: 1.05rem;
+}
+
+/* 2. CATEGORÍAS */
+
+.productos-categoria {
+    margin-bottom: 65px;
+}
+
+.productos-categoria-title {
+    font-size: 1.6rem;
+    color: var(--viva-text);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--viva-orange);
+    padding-bottom: 12px;
+    margin-bottom: 28px;
+}
+
+/* 3. TARJETAS */
+
+.producto-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--viva-white);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.13);
+}
+
+/* 4. IMÁGENES Y PRECIO */
+
+.producto-img-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+.producto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.producto-card:hover .producto-img {
+    transform: scale(1.06);
+}
+
+.producto-precio {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--viva-white);
+    color: var(--viva-orange);
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: var(--shadow-soft);
+}
+
+/* 5. INFORMACIÓN */
+
+.producto-card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 22px;
+    text-align: center;
+}
+
+.producto-nombre {
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    color: var(--viva-text);
+}
+
+.producto-descripcion {
+    color: var(--viva-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 18px;
+}
+
+/* 6. ESTADO DEL PRODUCTO */
+
+.producto-estado {
+    margin-bottom: 18px;
+}
+
+.estado-activo,
+.estado-inactivo {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.estado-activo {
+    background-color: #e5f7ec;
+    color: #23834a;
+}
+
+.estado-inactivo {
+    background-color: #eeeeee;
+    color: #666666;
+}
+
+/* 7. BOTONES */
+
+.producto-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.btn-producto-ver,
+.btn-producto-eliminar {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: var(--radius-button);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-producto-ver {
+    background-color: var(--viva-orange);
+    color: var(--viva-white);
+}
+
+.btn-producto-ver:hover {
+    background-color: var(--viva-red);
+    color: var(--viva-white);
+    transform: translateY(-2px);
+}
+
+.btn-producto-eliminar {
+    background-color: var(--viva-white);
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.btn-producto-eliminar:hover {
+    background-color: #dc3545;
+    color: var(--viva-white);
+}
+
+/* 8. LISTADO VACÍO */
+
+.productos-empty {
+    padding: 60px 20px;
+    background-color: #f8f9fa;
+    border-radius: var(--radius-card);
+}
+
+.productos-empty h3 {
+    color: var(--viva-orange);
+    margin-bottom: 12px;
+}
+
+.productos-empty p {
+    color: var(--viva-muted);
+}
+
+/* 9. RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .productos-title {
+        font-size: 2rem;
+    }
+
+    .productos-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .productos-categoria-title {
+        font-size: 1.35rem;
+    }
+
+    .producto-img-wrapper {
+        height: 230px;
+    }
+
+    .productos-categoria {
+        margin-bottom: 45px;
+    }
+}
