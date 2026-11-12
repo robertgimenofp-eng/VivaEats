@@ -610,7 +610,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 15px;
     right: 15px;
     background-color: var(--viva-white);
-    color: var(--viva-orange);
+    color: var(--viva-black);
     padding: 8px 16px;
     border-radius: 25px;
     font-weight: 700;
@@ -749,5 +749,180 @@ h1, h2, h3, h4, h5, h6 {
 
     .productos-categoria {
         margin-bottom: 45px;
+    }
+    
+}
+
+/* ==========================================
+   VIVAEATS - DETALLE DE PRODUCTO
+========================================== */
+
+/* 1. CONTENEDOR PRINCIPAL */
+
+.producto-detalle-page {
+    padding-top: 55px;
+    padding-bottom: 80px;
+}
+
+/* 2. ENLACE VOLVER */
+
+.producto-volver {
+    margin-bottom: 25px;
+}
+
+.producto-volver a {
+    color: var(--viva-black);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.producto-volver a:hover {
+    color: var(--viva-red);
+}
+
+/* 3. TARJETA PRINCIPAL */
+
+.producto-detalle-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--viva-white);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #eeeeee;
+}
+
+/* 4. IMAGEN */
+
+.producto-detalle-imagen {
+    min-height: 480px;
+    background-color: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.producto-detalle-imagen img {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.producto-detalle-imagen:hover img {
+    transform: scale(1.04);
+}
+
+/* 5. INFORMACIÓN */
+
+.producto-detalle-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px;
+}
+
+.producto-detalle-categoria {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+    background-color: rgba(255, 102, 0, 0.10);
+    color: var(--viva-orange);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.producto-detalle-nombre {
+    color: var(--viva-text);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.producto-detalle-descripcion {
+    color: var(--viva-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* 6. PRECIO */
+
+.producto-detalle-precio {
+    color: var(--viva-black);
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* 7. DISPONIBILIDAD */
+
+.producto-detalle-estado {
+    margin-bottom: 30px;
+}
+
+/* Reutilizamos .estado-activo y .estado-inactivo
+   definidos en el listado de productos. */
+
+/* 8. BOTÓN AÑADIR AL CARRITO */
+
+.producto-detalle-acciones .btn-submit-orange {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    border-radius: var(--radius-button);
+}
+
+.btn-carrito-deshabilitado {
+    background-color: #999999 !important;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none !important;
+}
+
+/* 9. RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .producto-detalle-page {
+        padding-top: 30px;
+        padding-bottom: 50px;
+    }
+
+    .producto-detalle-card {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-detalle-imagen {
+        min-height: 280px;
+        max-height: 350px;
+    }
+
+    .producto-detalle-imagen img {
+        min-height: 280px;
+        max-height: 350px;
+    }
+
+    .producto-detalle-info {
+        padding: 28px 22px;
+    }
+
+    .producto-detalle-nombre {
+        font-size: 1.6rem;
+    }
+
+    .producto-detalle-precio {
+        font-size: 1.7rem;
+    }
+
+    .producto-detalle-acciones .btn-submit-orange {
+        width: 100%;
     }
 }

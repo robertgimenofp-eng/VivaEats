@@ -27,19 +27,19 @@
         ];
 
         foreach ($productos as $producto) {
-            $categoria = $producto->getCategoriaNombre() ?? 'Otros';
+            $categoria = $producto->getCategoriaNombre() ?? 'Otros'; // si no tuviera categoria queda como "otros"
 
-            if ($categoria === 'Wraps' || $categoria === 'Bowls') {
+            if ($categoria === 'Wraps' || $categoria === 'Bowls') { // Agrupamos Wraps y Bowls en la misma categoría
                 $productosPorCategoria['Wraps & Bowl'][] = $producto;
-            } elseif (array_key_exists($categoria, $productosPorCategoria)) {
+            } elseif (array_key_exists($categoria, $productosPorCategoria)) {// Si la categoría ya está en el array, añadimos el producto a esa categoría
                 $productosPorCategoria[$categoria][] = $producto;
             }
         }
 
-        // Eliminamos las categorías que no tengan productos.
+        // Eliminamos las categorías que no tengan productos para no mostrar posibles categorias vacias en la lista.
         $productosPorCategoria = array_filter($productosPorCategoria);
         ?>
-
+        <!-- Se recorre el array de productos por categoría y se genera la sección correspondiente para cada categoría que tenga productos. -->
         <?php foreach ($productosPorCategoria as $categoria => $productosCategoria) { ?>
 
             <section class="productos-categoria">
@@ -49,7 +49,7 @@
                 </h2>
 
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-
+                    <!-- Se recorre el array de productos de la categoría actual y se genera la tarjeta correspondiente para cada producto. -->
                     <?php foreach ($productosCategoria as $producto) { ?>
 
                         <div class="col">
