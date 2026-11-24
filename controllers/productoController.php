@@ -72,4 +72,26 @@ class productoController
         $view = "views/productos/show.php";
         include_once 'views/main.php';
     }
+
+    public function api()
+    {
+        $metodo = $_SERVER['REQUEST_METHOD'];
+        switch ($metodo) {
+            case 'GET':
+                $productos = ProductoDAO::getAllJson();
+                echo json_encode($productos);
+                break;
+            case 'POST':
+
+                break;
+            case 'DELETE':
+                
+                break;
+            default:
+                http_response_code(405);
+                echo json_encode(['error' => 'Método no permitido']);
+                break;
+        }
+        exit;
+    }
 }

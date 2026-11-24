@@ -1,6 +1,6 @@
 <?php
 
-abstract class Producto
+abstract class Producto implements JsonSerializable
 {
     // Los nombres deben coincidir con las columnas de la tabla (productos)
     protected $id;
@@ -42,6 +42,20 @@ abstract class Producto
         if ($activo !== null) {
             $this->activo = $activo;
         }
+    }
+
+    public function jsonSerialize(): mixed
+    {
+        return [
+            'id' => $this->id,
+            'categoria_id' => $this->categoria_id,
+            'categoria_nombre' => $this->categoria_nombre,
+            'nombre' => $this->nombre,
+            'descripcion' => $this->descripcion,
+            'precio' => $this->precio,
+            'imagen' => $this->imagen,
+            'activo' => $this->activo
+        ];
     }
 
     public function getId()

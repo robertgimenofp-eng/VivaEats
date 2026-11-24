@@ -12,6 +12,10 @@ class ProductoDAO
     // Método auxiliar para crear el objeto de la clase correspondiente
     private static function crearProducto($producto)
     {
+        // Si recibimos un array, lo convertimos en objeto
+        if (is_array($producto)) {
+            $producto = (object) $producto;
+        }
         switch ($producto->categoria_id) { // Según el valor que tenga categoria_id, en el switch se crea un objeto de la clase correspondiente.
             case 1:
                 $nuevoProducto = new Burger(
@@ -83,6 +87,29 @@ class ProductoDAO
         $productos = [];
         // Bucle para recorrer los resultados de la consulta y crear objetos de la clase correspondiente según el valor de categoria_id
         while ($producto = $result->fetch_object()) {
+            $producto = self::crearProducto($producto); // self hace referencia a la clase actual, en este caso ProductoDAO. Se llama al método estático crearProducto() para crear el objeto de la clase correspondiente según el valor de categoria_id.
+
+            if ($producto !== null) { // Se comprueba que el objeto creado no sea null, es decir, que se haya creado un objeto de la clase correspondiente.
+                $productos[] = $producto; // Se añade el objeto creado al array de productos.
+            }
+            
+        }
+
+        $stmt->close();
+        $con->close();
+
+        return $productos;
+    }
+    
+    public static function getAllJson(){
+        $con = DataBase::connect();
+        $stmt = $con->prepare("SELECT p.*, c.nombre AS categoria_nombre FROM productos p INNER JOIN categorias c ON p.categoria_id = c.id"); // Se hace un INNER JOIN con la tabla categorias para obtener el nombre de la categoría.
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        $productos = [];
+        // Bucle para recorrer los resultados de la consulta y crear objetos de la clase correspondiente según el valor de categoria_id
+        while ($producto = $result->fetch_assoc()) {
             $producto = self::crearProducto($producto); // self hace referencia a la clase actual, en este caso ProductoDAO. Se llama al método estático crearProducto() para crear el objeto de la clase correspondiente según el valor de categoria_id.
 
             if ($producto !== null) { // Se comprueba que el objeto creado no sea null, es decir, que se haya creado un objeto de la clase correspondiente.
