@@ -6,7 +6,8 @@ include_once("models/Bowl.php");
 include_once("models/Wrap.php");
 include_once("models/Snack.php");
 include_once("models/Bebida.php");
-include_once("models/producto.php");    
+include_once("models/producto.php");
+include_once("models/IngredienteDAO.php");  
 
 class productoController
 {
@@ -72,6 +73,33 @@ class productoController
         $view = "views/productos/show.php";
         include_once 'views/main.php';
     }
+
+    public function showIngredientes()
+    {
+        if (!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])) {
+            header('Location:?controller=producto');
+            exit;
+        }
+
+        $id = (int) $_GET['id'];
+
+        $producto = ProductoDAO::getById($id);
+
+        if ($producto === null) {
+            header('Location:?controller=producto');
+            exit;
+        }
+
+        // Obtener los ingredientes que ya lleva el producto.
+        $ingredientesActuales = IngredienteDAO::getByProductoId($id);
+
+        // Obtener los ingredientes compatibles que todavía no lleva.
+        $ingredientesDisponibles = IngredienteDAO::getDisponiblesByProductoId($id);
+
+        $view = "views/productos/showIngredientes.php";
+        include_once 'views/main.php';
+    }
+    
 
     public function api()
     {

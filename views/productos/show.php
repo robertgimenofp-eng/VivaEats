@@ -43,7 +43,13 @@
                     <?= $producto->getActivo() ? 'Disponible' : 'No disponible' ?>
                 </span>
             </div>
-
+            <!-- Botón para personalizar el producto -->
+            <div class="producto-detalle-acciones">
+                <a href="?controller=producto&action=showIngredientes&id=<?= (int) $producto->getId() ?>"
+                class="btn-submit-orange">
+                    Personalizar
+                </a>
+            </div>
             <!-- Añadir al carrito -->
             <div class="producto-detalle-acciones">
                 <a

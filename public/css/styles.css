@@ -926,3 +926,271 @@ h1, h2, h3, h4, h5, h6 {
         width: 100%;
     }
 }
+
+/* ==========================================
+   VIVAEATS - PERSONALIZAR PRODUCTO
+========================================== */
+
+/* 1. CONTENEDOR PRINCIPAL */
+
+.personalizar-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+}
+
+/* 2. CABECERA */
+
+.personalizar-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.personalizar-title {
+    color: var(--viva-text);
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.personalizar-subtitle {
+    color: var(--viva-muted);
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.personalizar-heading h2 {
+    color: var(--viva-orange);
+    font-size: 1.6rem;
+}
+
+/* 3. SECCIONES DE INGREDIENTES */
+
+.personalizar-section {
+    background-color: var(--viva-white);
+    border-radius: var(--radius-card);
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #eeeeee;
+}
+
+.personalizar-section h3,
+.personalizar-resumen h3 {
+    font-size: 1.4rem;
+    color: var(--viva-text);
+    margin-bottom: 10px;
+}
+
+.personalizar-section > p {
+    color: var(--viva-muted);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+/* 4. LISTA DE INGREDIENTES */
+
+.ingredientes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ingrediente-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 18px;
+    background-color: #f8f9fa;
+    border: 1px solid #eeeeee;
+    border-radius: var(--radius-card);
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.ingrediente-item:hover {
+    border-color: var(--viva-orange);
+    transform: translateY(-2px);
+}
+
+.ingrediente-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.ingrediente-nombre {
+    color: var(--viva-text);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.ingrediente-precio {
+    color: var(--viva-orange);
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* 5. BOTONES DE AÑADIR Y QUITAR */
+
+.btn-ingrediente-quitar,
+.btn-ingrediente-anadir {
+    padding: 8px 18px;
+    border-radius: var(--radius-button);
+    font-family: var(--font-text);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-ingrediente-quitar {
+    background-color: var(--viva-white);
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.btn-ingrediente-quitar:hover {
+    background-color: #dc3545;
+    color: var(--viva-white);
+}
+
+.btn-ingrediente-anadir {
+    background-color: var(--viva-orange);
+    color: var(--viva-white);
+    border: 1px solid var(--viva-orange);
+}
+
+.btn-ingrediente-anadir:hover {
+    background-color: var(--viva-red);
+    border-color: var(--viva-red);
+    transform: translateY(-2px);
+}
+
+/* 6. RESUMEN DEL PRECIO */
+
+.personalizar-resumen {
+    background-color: #fff8f3;
+    border: 1px solid rgba(255, 102, 0, 0.2);
+    border-radius: var(--radius-card);
+    padding: 30px;
+    margin-top: 35px;
+    box-shadow: var(--shadow-soft);
+}
+
+.personalizar-resumen h3 {
+    margin-bottom: 25px;
+}
+
+.personalizar-resumen p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--viva-muted);
+    margin-bottom: 15px;
+}
+
+.personalizar-resumen strong {
+    color: var(--viva-text);
+}
+
+.personalizar-resumen .personalizar-total {
+    border-top: 1px solid #e5d5ca;
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.personalizar-resumen .personalizar-total strong {
+    color: var(--viva-orange);
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+}
+
+/* 7. BOTÓN GUARDAR */
+
+.personalizar-resumen .btn-submit-orange {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    border-radius: var(--radius-button);
+    font-weight: 700;
+}
+
+/* 8. VOLVER AL PRODUCTO */
+
+.personalizar-volver {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--viva-muted);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.personalizar-volver:hover {
+    color: var(--viva-orange);
+    text-decoration: none;
+}
+
+/* 9. RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .personalizar-page {
+        padding: 35px 15px 50px;
+    }
+
+    .personalizar-title {
+        font-size: 2rem;
+    }
+
+    .personalizar-section {
+        padding: 22px 18px;
+    }
+
+    .personalizar-section h3,
+    .personalizar-resumen h3 {
+        font-size: 1.2rem;
+    }
+
+    .ingrediente-item {
+        padding: 13px;
+    }
+
+    .ingrediente-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .btn-ingrediente-quitar,
+    .btn-ingrediente-anadir {
+        padding: 8px 12px;
+    }
+
+    .personalizar-resumen {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .ingrediente-item {
+        align-items: flex-start;
+    }
+
+    .ingrediente-nombre {
+        font-size: 0.85rem;
+    }
+
+    .btn-ingrediente-quitar,
+    .btn-ingrediente-anadir {
+        font-size: 0.8rem;
+        padding: 7px 10px;
+    }
+}
