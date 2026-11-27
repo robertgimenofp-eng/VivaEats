@@ -28,13 +28,13 @@
             Estos son los ingredientes que lleva actualmente tu producto.
         </p>
 
-        <div class="ingredientes-lista">
+        <div class="ingredientes-lista" id = "ingredientes-actuales">
 
             <?php if (!empty($ingredientesActuales)): ?>
 
                 <?php foreach ($ingredientesActuales as $ingrediente): ?>
 
-                    <div class="ingrediente-item">
+                    <div class="ingrediente-item" data-id="<?= (int) $ingrediente->getId()?>" data-precio="0">
 
                         <div class="ingrediente-info">
                             <span class="ingrediente-nombre">
@@ -42,7 +42,7 @@
                             </span>
                         </div>
 
-                        <button type="button" class="btn-ingrediente-quitar">
+                        <button type="button" class="btn-ingrediente-quitar" data-id="<?= (int) $ingrediente->getId() ?>">
                             Quitar
                         </button>
 
@@ -69,13 +69,13 @@
             Puedes añadir ingredientes compatibles con este producto.
         </p>
 
-        <div class="ingredientes-lista">
+        <div class="ingredientes-lista" id = "ingredientes-disponibles">
 
             <?php if (!empty($ingredientesDisponibles)): ?>
 
                 <?php foreach ($ingredientesDisponibles as $ingrediente): ?>
 
-                    <div class="ingrediente-item">
+                    <div class="ingrediente-item" data-id="<?= (int) $ingrediente->getId()?>" data-precio="<?= (float) $ingrediente->getPrecioExtra() ?>">
 
                         <div class="ingrediente-info">
 
@@ -114,19 +114,19 @@
 
         <p>
             Precio base:
-            <strong>
+            <strong id = "precio-base" data-precio="<?= (float) $producto->getPrecio() ?>">
                 <?= number_format((float) $producto->getPrecio(), 2, ',', '.') ?> €
             </strong>
         </p>
 
         <p>
             Precio de ingredientes adicionales:
-            <strong>0,00 €</strong>
+            <strong id = "precio-extras">0,00 €</strong>
         </p>
 
         <p class="personalizar-total">
             Total:
-            <strong>
+            <strong id = "precio-total">
                 <?= number_format((float) $producto->getPrecio(), 2, ',', '.') ?> €
             </strong>
         </p>
@@ -140,5 +140,5 @@
     <a class="personalizar-volver" href="?controller=producto&action=show&id=<?= (int) $producto->getId() ?>">
         Volver al producto
     </a>
-
+<script src="/views/productos/personalizar.js"></script>
 </div>
