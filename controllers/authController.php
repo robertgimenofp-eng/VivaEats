@@ -1,0 +1,84 @@
+<?php
+
+require_once("models/Usuario.php");
+require_once("models/UsuarioDAO.php");
+
+
+class authController
+{
+    public function register()
+    {
+        $view = "views/auth/register.php";
+        include_once "views/main.php";
+    }
+
+    public function processRegister()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            // Recogemos los datos del formulario
+            $nombre = trim($_POST['nombre'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $password = $_POST['password'] ?? '';
+            $telefono = trim($_POST['telefono'] ?? '');
+            $direccion = $_POST['direccion'] ?? '';
+            $fecha_nacimiento = $_POST['fecha_nacimiento'] ?? '';
+
+            // Comprobamos que los campos no estén vacíos
+            if (empty($nombre) || empty($email) || empty($password) || empty($telefono) || empty($direccion) || empty($fecha_nacimiento)) {
+                echo "Todos los campos son obligatorios";
+                return;
+            }
+
+            // Comprobamos que el correo tenga un formato válido
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                echo "El correo electrónico no es válido";
+                return;
+            }
+
+            // Comprobamos si el correo ya está registrado
+            $usuarioExistente = UsuarioDAO::getByEmail($email);
+
+            if ($usuarioExistente !== null) {
+                echo "Este correo electrónico ya está registrado";
+                return;
+            }
+
+            // Comprobamos la longitud de la contraseña
+            if (strlen($password) < 8) {
+                echo "La contraseña debe tener al menos 8 caracteres";
+                return;
+            }
+
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+            
+            $usuario = new Usuario(
+                $nombre,
+                $email,
+                $passwordHash,
+                $telefono,
+                $direccion,
+                $fecha_nacimiento,
+                'usuario'
+            );
+
+            // Guardamos el usuario en la base de datos
+            $resultado = UsuarioDAO::registrar($usuario);
+
+            if ($resultado) {
+                header("Location: ?controller=auth&action=login&registro=ok");
+                exit;
+            } else {
+                echo "Ha ocurrido un error al registrar el usuario";
+            }
+        }
+    }
+
+    public function login()
+    {
+        $view = "views/auth/login.php";
+        include_once "views/main.php";
+    }
+
+
+}

@@ -47,7 +47,16 @@ document.addEventListener("DOMContentLoaded", function () {
             if(listaActuales.querySelector(`[data-id="${ingrediente.dataset.id}"]`)){
                 return;
             }
+            // Contamos los ingredientes extra que ya se han añadido.
+            const ingredientesExtras = listaActuales.querySelectorAll(
+                '.ingrediente-item[data-precio]:not([data-precio="0"])'
+            );
 
+            // Comprobamos si hemos llegado al límite de 3.
+            if (ingredientesExtras.length >= 3) {
+                alert("Solo puedes añadir un máximo de 3 ingredientes extra.");
+                return;
+            }
             //Movemos el ingrediente a la lista de actuales.
             const boton = ingrediente.querySelector("button");
 
@@ -55,6 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
             boton.classList.remove("btn-ingrediente-anadir");
             boton.classList.add("btn-ingrediente-quitar");
 
+            //Movemos el ingrediente a la lista de actuales.
             listaActuales.appendChild(ingrediente);
 
             actualizarPrecio();
