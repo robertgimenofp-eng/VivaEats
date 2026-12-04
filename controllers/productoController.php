@@ -109,11 +109,57 @@ class productoController
                 $productos = ProductoDAO::getAllJson();
                 echo json_encode($productos);
                 break;
+            
             case 'POST':
+                $datos = json_decode(file_get_contents("php://input"), true);
 
+                if (
+                    !isset(
+                        $datos['nombre'],
+                        $datos['descripcion'],
+                        $datos['precio'],
+                        $datos['categoria_id'],
+                        $datos['imagen']
+                    )
+                    || trim($datos['nombre']) === ''
+                    || trim($datos['descripcion']) === ''
+                    || !is_numeric($datos['precio'])
+                    || $datos['precio'] < 0
+                    || !in_array((int)$datos['categoria_id'], [1, 2, 3, 4, 5], true)
+                    || trim($datos['imagen']) === ''
+                ) {
+                    http_response_code(400);
+                    echo json_encode(['error' => 'Datos del producto no válidos']);
+                    break;
+                }
+
+                $producto = new Producto(
+                    (int)$datos['categoria_id'],
+                    trim($datos['nombre']),
+                    trim($datos['descripcion']),
+                    (float)$datos['precio'],
+                    trim($datos['imagen']),
+                    1
+                );
+
+                ProductoDAO::store($producto);
+
+                http_response_code(201);
+                echo json_encode(['mensaje' => 'Producto creado correctamente']);
                 break;
+
             case 'DELETE':
-                
+                $datos = json_decode(file_get_contents("php://input"), true);
+
+                if (!isset($datos['id']) || !filter_var($datos['id'], FILTER_VALIDATE_INT) || $datos['id'] <= 0) {
+                    http_response_code(400);
+                    echo json_encode(['error' => 'ID de producto no válido']);
+                    break;
+                }
+
+                ProductoDAO::destroy($datos['id']);
+
+                echo json_encode(['mensaje' => 'Producto eliminado correctamente']);
                 break;
             default:
                 http_response_code(405);

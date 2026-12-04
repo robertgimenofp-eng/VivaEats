@@ -80,5 +80,49 @@ class authController
         include_once "views/main.php";
     }
 
+    public function processLogin()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+            // Recogemos los datos
+            $email = trim($_POST['email'] ?? '');
+            $password = $_POST['password'] ?? '';
+
+            // Comprobamos que no estén vacíos
+            if (empty($email) || empty($password)) {
+                echo "Debes introducir el correo y la contraseña";
+                return;
+            }
+
+            // Comprobamos que el correo sea válido
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                echo "El correo electrónico no es válido";
+                return;
+            }
+            
+            // Buscamos el usuario por su correo electrónico
+            $usuario = UsuarioDAO::getByEmail($email);
+
+            // Comprobamos si existe y si la contraseña es correcta
+            if ($usuario === null || !password_verify($password, $usuario->getPassword())) {
+                echo "El correo electrónico o la contraseña son incorrectos";
+                return;
+            }
+
+            // Regeneramos el ID de sesión
+            session_regenerate_id(true);
+
+            // Guardamos los datos del usuario
+            $_SESSION['usuario'] = [
+                'id' => $usuario->getId(),
+                'nombre' => $usuario->getNombre(),
+                'email' => $usuario->getEmail(),
+                'rol' => $usuario->getRol()
+            ];
+
+            // Volvemos a la página principal
+            header("Location: ?controller=" . default_controller);
+            exit;
+        }
+    }
 }
