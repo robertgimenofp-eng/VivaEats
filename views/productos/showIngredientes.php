@@ -131,9 +131,15 @@
             </strong>
         </p>
 
-        <button type="button" class="btn-submit-orange">
-            Guardar personalización
-        </button>
+        <form action="?controller=carrito&action=add" method="POST" id="personalizacion-form">
+            <input type="hidden" name="tipo" value="producto">
+            <input type="hidden" name="id" value="<?= (int) $producto->getId() ?>">
+            <div id="personalizacion-ingredientes"></div>
+
+            <button type="submit" class="btn-submit-orange">
+                Guardar personalización
+            </button>
+        </form>
 
     </section>
 

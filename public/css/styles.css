@@ -32,6 +32,49 @@ body {
     color: var(--viva-text);
 }
 
+.nav-logo {
+    width: 150px;
+    height: auto;
+}
+
+.viva-nav-link {
+    color: var(--viva-text) !important;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.viva-nav-link:hover,
+.viva-nav-link:focus {
+    color: var(--viva-orange) !important;
+    border-color: var(--viva-orange);
+}
+
+.btn-pide-ahora {
+    background: #6799ab;
+    border: 0;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+}
+
+.btn-pide-ahora:hover,
+.btn-pide-ahora:focus {
+    background: #527f90;
+    color: var(--viva-white);
+}
+
+.nav-user-link {
+    color: #555555;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.nav-user-link:hover,
+.nav-user-link:focus {
+    color: var(--viva-orange);
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-title);
     font-weight: 700;

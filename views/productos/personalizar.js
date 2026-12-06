@@ -9,6 +9,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const precioBaseElement = document.getElementById("precio-base");
     const precioExtrasElement = document.getElementById("precio-extras");
     const precioTotalElement = document.getElementById("precio-total");
+    const personalizacionForm = document.getElementById("personalizacion-form");
+    const personalizacionIngredientes = document.getElementById("personalizacion-ingredientes");
 
     //Guardamos precio base del producto
     const precioBase = parseFloat(precioBaseElement.dataset.precio);
@@ -36,6 +38,33 @@ document.addEventListener("DOMContentLoaded", function () {
         precioExtrasElement.textContent = precioExtras.toFixed(2).replace('.', ',') + ' €';
         precioTotalElement.textContent = total.toFixed(2).replace('.', ',') + ' €';
     }
+
+    function guardarPersonalizacion() {
+        personalizacionIngredientes.innerHTML = "";
+
+        listaActuales.querySelectorAll(".ingrediente-item[data-precio]:not([data-precio=\"0\"])")
+            .forEach(function (ingrediente) {
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = "ingredientes_extra[]";
+                input.value = ingrediente.dataset.id;
+                personalizacionIngredientes.appendChild(input);
+            });
+
+        listaActuales.querySelectorAll(".ingrediente-item[data-precio=\"0\"]")
+            .forEach(function () {});
+
+        listaDisponibles.querySelectorAll(".ingrediente-item[data-precio=\"0\"]")
+            .forEach(function (ingrediente) {
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = "ingredientes_quitados[]";
+                input.value = ingrediente.dataset.id;
+                personalizacionIngredientes.appendChild(input);
+            });
+    }
+
+    personalizacionForm.addEventListener("submit", guardarPersonalizacion);
 
     //Añadir o quitar ingredientes mediante los botones
     document.addEventListener("click", function (event) {

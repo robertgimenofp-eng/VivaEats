@@ -1,6 +1,9 @@
 
 <div class="container">
     <h1>Mi carrito</h1>
+    <a href="?controller=producto&action=index" class="btn-submit-orange">
+        Volver a la carta
+    </a>
 
     <?php if (empty($carrito)) { ?>
 
@@ -17,6 +20,9 @@
                 $nombre = $articulo->getNombre();
                 $precio = (float) $articulo->getPrecio();
                 $imagen = $articulo->getImagen();
+                foreach ($item['ingredientes_extra'] as $extra) {
+                    $precio += (float) $extra['precio'];
+                }
             } else {
                 $nombre = $articulo->getNombre();
                 $precio = (float) $articulo->getValor();
@@ -36,6 +42,13 @@
 
                 <h3><?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?></h3>
 
+                <?php if (!empty($item['ingredientes_extra'])): ?>
+                    <p>
+                        Ingredientes añadidos:
+                        <?= htmlspecialchars(implode(', ', array_column($item['ingredientes_extra'], 'nombre')), ENT_QUOTES, 'UTF-8') ?>
+                    </p>
+                <?php endif; ?>
+
                 <p>Precio: <?= number_format($precio, 2, ',', '.') ?> €</p>
 
                 <p>Cantidad: <?= (int) $item['cantidad'] ?></p>
@@ -44,7 +57,7 @@
 
                     <form action="?controller=carrito&action=update" method="POST">
                         <input type="hidden" name="clave"
-                            value="<?= htmlspecialchars($item['tipo'] . '_' . $item['id'], ENT_QUOTES, 'UTF-8') ?>">
+                            value="<?= htmlspecialchars($item['clave'], ENT_QUOTES, 'UTF-8') ?>">
 
                         <input type="hidden" name="cantidad"
                             value="<?= (int) $item['cantidad'] - 1 ?>">
@@ -56,7 +69,7 @@
 
                     <form action="?controller=carrito&action=update" method="POST">
                         <input type="hidden" name="clave"
-                            value="<?= htmlspecialchars($item['tipo'] . '_' . $item['id'], ENT_QUOTES, 'UTF-8') ?>">
+                            value="<?= htmlspecialchars($item['clave'], ENT_QUOTES, 'UTF-8') ?>">
 
                         <input type="hidden" name="cantidad"
                             value="<?= (int) $item['cantidad'] + 1 ?>">
@@ -68,7 +81,7 @@
 
                 <form action="?controller=carrito&action=update" method="POST">
                     <input type="hidden" name="clave"
-                        value="<?= htmlspecialchars($item['tipo'] . '_' . $item['id'], ENT_QUOTES, 'UTF-8') ?>">
+                        value="<?= htmlspecialchars($item['clave'], ENT_QUOTES, 'UTF-8') ?>">
 
                     <input type="hidden" name="cantidad" value="0">
 
@@ -90,6 +103,12 @@
             $precio = $item['tipo'] === 'producto'
                 ? (float) $articulo->getPrecio()
                 : (float) $articulo->getValor();
+
+            if ($item['tipo'] === 'producto') {
+                foreach ($item['ingredientes_extra'] as $extra) {
+                    $precio += (float) $extra['precio'];
+                }
+            }
 
             $totalCarrito += $precio * $item['cantidad'];
         }

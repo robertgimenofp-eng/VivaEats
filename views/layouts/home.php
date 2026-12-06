@@ -14,12 +14,12 @@
     </div>
 
     <button class="carousel-custom-btn start-0 ms-4" type="button" data-bs-target="#carruselVivaEats" data-bs-slide="prev">
-        <img src="assets/img/flecha.svg" class="arrow-svg mirror-x" alt="Anterior">
+        <img src="public/img/flecha.svg" class="arrow-svg mirror-x" alt="Anterior">
         <span class="visually-hidden">Anterior</span>
     </button>
 
     <button class="carousel-custom-btn end-0 me-4" type="button" data-bs-target="#carruselVivaEats" data-bs-slide="next">
-        <img src="assets/img/flecha.svg" class="arrow-svg" alt="Siguiente">
+        <img src="public/img/flecha.svg" class="arrow-svg" alt="Siguiente">
         <span class="visually-hidden">Siguiente</span>
     </button>
 
@@ -67,10 +67,10 @@
         
         <div class="col-md-3">
             <div class="feature-img-wrapper">
-                <img src="assets/img/feature1.webp" class="feature-img" alt="Hamburguesa"
+                <img src="public/img/feature1.webp" class="feature-img" alt="Hamburguesa"
                      onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=60'">
                 <div class="feature-icon-box bg-viva-orange">
-                    <img src="assets/img/ic1.svg" class="viva-icon-svg" alt="Sabor">
+                    <img src="public/img/ic1.svg" class="viva-icon-svg" alt="Sabor">
                 </div>
             </div>
             <h5 class="feature-title text-uppercase">Sabor brutal,<br>sin culpa</h5>
@@ -79,10 +79,10 @@
 
         <div class="col-md-3">
             <div class="feature-img-wrapper">
-                <img src="assets/img/feature2.webp" class="feature-img" alt="Bowls"
+                <img src="public/img/feature2.webp" class="feature-img" alt="Bowls"
                      onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=60'">
                 <div class="feature-icon-box bg-viva-blue">
-                    <img src="assets/img/ic2.svg" class="viva-icon-svg" alt="Sabor">
+                    <img src="public/img/ic2.svg" class="viva-icon-svg" alt="Sabor">
                 </div>
             </div>
             <h5 class="feature-title text-uppercase">Flexibilidad<br>total</h5>
@@ -91,10 +91,10 @@
 
         <div class="col-md-3">
             <div class="feature-img-wrapper">
-                <img src="assets/img/feature3.webp" class="feature-img" alt="Ingredientes"
+                <img src="public/img/feature3.webp" class="feature-img" alt="Ingredientes"
                      onerror="this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=60'">
                 <div class="feature-icon-box bg-viva-orange">
-                    <img src="assets/img/ic4.svg" class="viva-icon-svg" alt="Sabor">
+                    <img src="public/img/ic4.svg" class="viva-icon-svg" alt="Sabor">
                 </div>
             </div>
             <h5 class="feature-title text-uppercase">Personaliza tu<br>combo</h5>
@@ -103,10 +103,10 @@
 
         <div class="col-md-3">
             <div class="feature-img-wrapper">
-                <img src="assets/img/feature4.webp" class="feature-img" alt="Deporte"
+                <img src="public/img/feature4.webp" class="feature-img" alt="Deporte"
                      onerror="this.src='https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=60'">
                 <div class="feature-icon-box bg-viva-blue">
-                    <img src="assets/img/ic3.svg" class="viva-icon-svg" alt="Sabor">
+                    <img src="public/img/ic3.svg" class="viva-icon-svg" alt="Sabor">
                 </div>
             </div>
             <h5 class="feature-title text-uppercase">Energía<br>non-stop</h5>
@@ -197,7 +197,7 @@
         <div class="row align-items-center">
             
             <div class="col-md-5 text-center mb-5 mb-md-0">
-                <img src="assets/img/appviva.webp" alt="App VivaEats" class="img-fluid phone-mockup">
+                <img src="public/img/appviva.webp" alt="App VivaEats" class="img-fluid phone-mockup">
             </div>
 
             <div class="col-md-7 ps-md-5">

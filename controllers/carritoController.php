@@ -2,6 +2,7 @@
 require_once("models/ProductoDAO.php");
 require_once("models/OfertaDAO.php");
 require_once("models/PedidoDAO.php");
+require_once("models/IngredienteDAO.php");
 class carritoController
 {  
     public function index()
@@ -29,7 +30,10 @@ class carritoController
                 'tipo' => $item['tipo'],
                 'id' => $item['id'],
                 'cantidad' => $item['cantidad'],
-                'articulo' => $articulo
+                'articulo' => $articulo,
+                'clave' => $clave,
+                'ingredientes_extra' => $item['ingredientes_extra'] ?? [],
+                'ingredientes_quitados' => $item['ingredientes_quitados'] ?? []
             ];
         }
 
@@ -60,8 +64,43 @@ class carritoController
             $_SESSION['carrito'] = [];
         }
 
-        // Creamos una clave diferente para productos y ofertas.
-        $clave = $tipo . '_' . $id;
+        $ingredientesExtra = [];
+        $ingredientesQuitados = [];
+
+        if ($tipo === 'producto') {
+            $idsExtra = $_POST['ingredientes_extra'] ?? [];
+            $idsQuitados = $_POST['ingredientes_quitados'] ?? [];
+
+            foreach (array_unique(array_map('intval', $idsExtra)) as $ingredienteId) {
+                if ($ingredienteId <= 0) {
+                    continue;
+                }
+
+                $ingrediente = IngredienteDAO::getById($ingredienteId);
+                if ($ingrediente === null || !(bool) $ingrediente->getActivo()) {
+                    continue;
+                }
+
+                $ingredientesExtra[] = [
+                    'id' => $ingredienteId,
+                    'nombre' => $ingrediente->getNombre(),
+                    'precio' => (float) $ingrediente->getPrecioExtra()
+                ];
+            }
+
+            foreach (array_unique(array_map('intval', $idsQuitados)) as $ingredienteId) {
+                if ($ingredienteId > 0) {
+                    $ingredientesQuitados[] = $ingredienteId;
+                }
+            }
+        }
+
+        // Una clave distinta permite tener el mismo producto con personalizaciones diferentes.
+        $personalizacion = [
+            'extra' => array_column($ingredientesExtra, 'id'),
+            'quitados' => $ingredientesQuitados
+        ];
+        $clave = $tipo . '_' . $id . '_' . substr(hash('sha256', json_encode($personalizacion)), 0, 12);
 
         // Si ya existe, aumentamos la cantidad.
         if (isset($_SESSION['carrito'][$clave])) {
@@ -70,7 +109,9 @@ class carritoController
             $_SESSION['carrito'][$clave] = [
                 'tipo' => $tipo,
                 'id' => $id,
-                'cantidad' => 1
+                'cantidad' => 1,
+                'ingredientes_extra' => $ingredientesExtra,
+                'ingredientes_quitados' => $ingredientesQuitados
             ];
         }
 
@@ -144,6 +185,12 @@ class carritoController
                 ? (float) $articulo->getPrecio()
                 : (float) $articulo->getValor();
 
+            if ($item['tipo'] === 'producto') {
+                foreach ($item['ingredientes_extra'] ?? [] as $extra) {
+                    $precio += (float) $extra['precio'];
+                }
+            }
+
             $subtotal = $precio * $item['cantidad'];
 
             $carrito[] = [
@@ -215,6 +262,16 @@ class carritoController
 
                 $nombre = $articulo->getNombre();
                 $precio = (float) $articulo->getPrecio();
+
+                $nombresExtras = [];
+                foreach ($item['ingredientes_extra'] ?? [] as $extra) {
+                    $precio += (float) $extra['precio'];
+                    $nombresExtras[] = $extra['nombre'];
+                }
+
+                if (!empty($nombresExtras)) {
+                    $nombre .= ' (+' . implode(', ', $nombresExtras) . ')';
+                }
 
             } elseif ($tipo === 'oferta') {
                 $articulo = OfertaDAO::getById($id);

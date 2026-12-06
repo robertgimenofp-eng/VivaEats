@@ -1,5 +1,6 @@
 
 <div class="container">
+    
     <h1>Finalizar compra</h1>
 
     <h2>Resumen de tu pedido</h2>
