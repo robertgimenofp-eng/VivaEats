@@ -189,6 +189,44 @@ class ProductoDAO
         $stmt->close();
         $con->close();
     }
+
+    public static function update($producto, $id)
+    {
+        $con = DataBase::connect();
+
+        $stmt = $con->prepare(
+            "UPDATE productos
+            SET categoria_id = ?, nombre = ?, descripcion = ?,
+                precio = ?, imagen = ?, activo = ?
+            WHERE id = ?"
+        );
+
+        $categoria_id = $producto->getCategoriaId();
+        $nombre = $producto->getNombre();
+        $descripcion = $producto->getDescripcion();
+        $precio = $producto->getPrecio();
+        $imagen = $producto->getImagen();
+        $activo = $producto->getActivo() ? 1 : 0;
+
+        $stmt->bind_param(
+            "issdsii",
+            $categoria_id,
+            $nombre,
+            $descripcion,
+            $precio,
+            $imagen,
+            $activo,
+            $id
+        );
+
+        $resultado = $stmt->execute();
+
+        $stmt->close();
+        $con->close();
+
+        return $resultado;
+    }
+
 }
 // include_once("config/dataBase.php");
 // include_once("models/Camiseta.php");

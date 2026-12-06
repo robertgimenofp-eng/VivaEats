@@ -1,4 +1,4 @@
-fetch("http://localhost:8000/daw2mvc/index.php?controller=producto&action=api")
+fetch("http://localhost:8000/index.php?controller=producto&action=api")
         .then(respuesta => respuesta.json())
         .then(r =>{
             console.log(r);
@@ -51,6 +51,8 @@ const botonCancelar = document.getElementById("cancelarProducto");
 
 // Mostrar formulario
 botonCrear.addEventListener("click", () => {
+    formularioProducto.reset();
+    delete formularioProducto.dataset.id;
     formularioProducto.hidden = false;
 });
 
@@ -61,6 +63,7 @@ botonCancelar.addEventListener("click", () => {
 });
 
 // Enviar nuevo producto
+
 formularioProducto.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -72,8 +75,16 @@ formularioProducto.addEventListener("submit", (e) => {
         imagen: formularioProducto.imagen.value
     };
 
-    fetch("http://localhost:8000/daw2mvc/index.php?controller=producto&action=api", {
-        method: "POST",
+    // Comprobamos si estamos creando o modificando
+    let metodo = "POST";
+
+    if (formularioProducto.dataset.id) {
+        metodo = "PUT";
+        datosProducto.id = formularioProducto.dataset.id;
+    }
+
+    fetch("http://localhost:8000/index.php?controller=producto&action=api", {
+        method: metodo,
         headers: {
             "Content-Type": "application/json"
         },
@@ -81,6 +92,7 @@ formularioProducto.addEventListener("submit", (e) => {
     })
     .then(respuesta => respuesta.json())
     .then(resultado => {
+
         if (resultado.error) {
             alert(resultado.error);
             return;
@@ -91,14 +103,17 @@ formularioProducto.addEventListener("submit", (e) => {
         formularioProducto.reset();
         formularioProducto.hidden = true;
 
-        // Actualizar los productos
+        // Quitamos el ID para que el siguiente envío sea una creación
+        delete formularioProducto.dataset.id;
+
         location.reload();
     })
     .catch(error => {
         console.error(error);
-        alert("Error al crear el producto");
+        alert("Error al guardar el producto");
     });
 });
+
 
 
 const tablaProductos = document.getElementById("productos");
@@ -116,7 +131,7 @@ tablaProductos.addEventListener("click", (e) => {
 
         if (confirm("¿Seguro que quieres eliminar este producto?")) {
 
-            fetch("http://localhost:8000/daw2mvc/index.php?controller=producto&action=api", {
+            fetch("http://localhost:8000/index.php?controller=producto&action=api", {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"
@@ -134,7 +149,32 @@ tablaProductos.addEventListener("click", (e) => {
     }
 
     if (accion === "modificar") {
-        console.log("Modificar producto:", id);
+
+        // Buscamos el producto seleccionado
+        fetch("http://localhost:8000/index.php?controller=producto&action=api")
+            .then(respuesta => respuesta.json())
+            .then(productos => {
+
+                const producto = productos.find(p => p.id == id);
+
+                if (!producto) {
+                    alert("No se ha encontrado el producto");
+                    return;
+                }
+
+                // Rellenamos el formulario
+                formularioProducto.nombre.value = producto.nombre;
+                formularioProducto.descripcion.value = producto.descripcion;
+                formularioProducto.precio.value = producto.precio;
+                formularioProducto.categoria_id.value = producto.categoria_id;
+                formularioProducto.imagen.value = producto.imagen;
+
+                // Guardamos el ID del producto que estamos modificando
+                formularioProducto.dataset.id = producto.id;
+
+                // Mostramos el formulario
+                formularioProducto.hidden = false;
+            });
     }
 });
 
@@ -142,7 +182,7 @@ tablaProductos.addEventListener("click", (e) => {
 // formularioEliminarProducto.addEventListener("submit", (e) => {
 //     e.preventDefault();
 //     const id = e.target[0].value;
-//     fetch(`http://localhost:8000/daw2mvc/index.php?controller=producto&action=api`, {
+//     fetch(`http://localhost:8000/VivaEats/index.php?controller=producto&action=api`, {
 //         method: "DELETE",
 //         body: JSON.stringify(id)
 //     })

@@ -111,7 +111,7 @@ class productoController
                 break;
             
             case 'POST':
-                $datos = json_decode(file_get_contents("php://input"), true);
+                $datos = json_decode(file_get_contents("php://input"), true); // Decodificar el JSON recibido en un array asociativo
 
                 if (
                     !isset(
@@ -133,19 +133,127 @@ class productoController
                     break;
                 }
 
-                $producto = new Producto(
-                    (int)$datos['categoria_id'],
-                    trim($datos['nombre']),
-                    trim($datos['descripcion']),
-                    (float)$datos['precio'],
-                    trim($datos['imagen']),
-                    1
-                );
+                switch ((int)$datos['categoria_id']) {
+                    case 1:
+                        $producto = new Burger(
+                            (int)$datos['categoria_id'],
+                            trim($datos['nombre']),
+                            trim($datos['descripcion']),
+                            (float)$datos['precio'],
+                            trim($datos['imagen']),
+                            true
+                        );
+                        break;
+
+                    case 2:
+                        $producto = new Bowl(
+                            (int)$datos['categoria_id'],
+                            trim($datos['nombre']),
+                            trim($datos['descripcion']),
+                            (float)$datos['precio'],
+                            trim($datos['imagen']),
+                            true
+                        );
+                        break;
+
+                    case 3:
+                        $producto = new Wrap(
+                            (int)$datos['categoria_id'],
+                            trim($datos['nombre']),
+                            trim($datos['descripcion']),
+                            (float)$datos['precio'],
+                            trim($datos['imagen']),
+                            true
+                        );
+                        break;
+
+                    case 4:
+                        $producto = new Snack(
+                            (int)$datos['categoria_id'],
+                            trim($datos['nombre']),
+                            trim($datos['descripcion']),
+                            (float)$datos['precio'],
+                            trim($datos['imagen']),
+                            true
+                        );
+                        break;
+
+                    case 5:
+                        $producto = new Bebida(
+                            (int)$datos['categoria_id'],
+                            trim($datos['nombre']),
+                            trim($datos['descripcion']),
+                            (float)$datos['precio'],
+                            trim($datos['imagen']),
+                            true
+                        );
+                        break;
+                }
 
                 ProductoDAO::store($producto);
 
                 http_response_code(201);
                 echo json_encode(['mensaje' => 'Producto creado correctamente']);
+                break;
+            case 'PUT':
+                $datos = json_decode(file_get_contents("php://input"), true); // Decodificar el JSON recibido en un array asociativo
+
+                if (
+                    !isset(
+                        $datos['id'],
+                        $datos['nombre'],
+                        $datos['descripcion'],
+                        $datos['precio'],
+                        $datos['categoria_id'],
+                        $datos['imagen']
+                    )
+                    || !filter_var($datos['id'], FILTER_VALIDATE_INT)
+                    || $datos['id'] <= 0
+                    || trim($datos['nombre']) === ''
+                    || trim($datos['descripcion']) === ''
+                    || !is_numeric($datos['precio'])
+                    || $datos['precio'] < 0
+                    || !in_array((int)$datos['categoria_id'], [1, 2, 3, 4, 5], true)
+                    || trim($datos['imagen']) === ''
+                ) {
+                    http_response_code(400);
+                    echo json_encode(['error' => 'Datos del producto no válidos']);
+                    break;
+                }
+
+                $categoria_id = (int)$datos['categoria_id'];
+
+                switch ($categoria_id) {
+                    case 1:
+                        $producto = new Burger($categoria_id, trim($datos['nombre']), trim($datos['descripcion']), (float)$datos['precio'], trim($datos['imagen']), true);
+                        break;
+
+                    case 2:
+                        $producto = new Bowl($categoria_id, trim($datos['nombre']), trim($datos['descripcion']), (float)$datos['precio'], trim($datos['imagen']), true);
+                        break;
+
+                    case 3:
+                        $producto = new Wrap($categoria_id, trim($datos['nombre']), trim($datos['descripcion']), (float)$datos['precio'], trim($datos['imagen']), true);
+                        break;
+
+                    case 4:
+                        $producto = new Snack($categoria_id, trim($datos['nombre']), trim($datos['descripcion']), (float)$datos['precio'], trim($datos['imagen']), true);
+                        break;
+
+                    case 5:
+                        $producto = new Bebida($categoria_id, trim($datos['nombre']), trim($datos['descripcion']), (float)$datos['precio'], trim($datos['imagen']), true);
+                        break;
+                }
+
+                $resultado = ProductoDAO::update($producto, (int)$datos['id']);
+
+                if ($resultado) {
+                    echo json_encode(['mensaje' => 'Producto actualizado correctamente']);
+                } else {
+                    http_response_code(500);
+                    echo json_encode(['error' => 'No se pudo actualizar el producto']);
+                }
+
                 break;
 
             case 'DELETE':
