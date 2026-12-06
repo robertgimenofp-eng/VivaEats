@@ -80,6 +80,24 @@ class authController
         include_once "views/main.php";
     }
 
+
+    public function logout()
+    {
+        // Eliminamos los datos del usuario de la sesión.
+        unset($_SESSION['usuario']);
+
+        // Vaciamos el carrito para que no pase a otra cuenta.
+        unset($_SESSION['carrito']);
+
+        // Eliminamos la redirección pendiente.
+        unset($_SESSION['redirect_after_login']);
+
+        // Volvemos a la página principal.
+        header("Location: ?controller=" . default_controller);
+        exit;
+    }
+
+
     public function processLogin()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -108,18 +126,34 @@ class authController
                 echo "El correo electrónico o la contraseña son incorrectos";
                 return;
             }
+            // Comprobamos si ya había otro usuario iniciado.
+            if (
+                isset($_SESSION['usuario']) &&
+                $_SESSION['usuario']['id'] != $usuario->getId()
+            ) {
+                // Si cambia de usuario, vaciamos el carrito.
+                unset($_SESSION['carrito']);
+            }
 
-            // Regeneramos el ID de sesión
+            // Regeneramos el ID de sesión.
             session_regenerate_id(true);
 
-            // Guardamos los datos del usuario
+            // Guardamos los datos del nuevo usuario.
             $_SESSION['usuario'] = [
                 'id' => $usuario->getId(),
                 'nombre' => $usuario->getNombre(),
                 'email' => $usuario->getEmail(),
                 'rol' => $usuario->getRol()
             ];
+            // Redirigimos al usuario a la página que intentaba acceder antes de iniciar sesión, si existe, para que vuelva a finalizar compra.
+            if (isset($_SESSION['redirect_after_login'])) {
+                $destino = $_SESSION['redirect_after_login'];
 
+                unset($_SESSION['redirect_after_login']);
+
+                header("Location:" . $destino);
+                exit;
+            }
             // Volvemos a la página principal
             header("Location: ?controller=" . default_controller);
             exit;

@@ -3,7 +3,7 @@
 require_once("models/UsuarioDAO.php");
 require_once("models/Usuario.php");
 
-class UsuarioController
+class usuarioController
 {
     public function api()
     {

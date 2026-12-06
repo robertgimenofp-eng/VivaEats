@@ -7,6 +7,74 @@
             Elige tus platos favoritos y descubre todo lo que VivaEats tiene para ti.
         </p>
     </div>
+    <!-- Sección de ofertas -->
+    
+    <?php if (!empty($ofertas)) { ?>
+
+        <section class="productos-categoria ofertas-section">
+
+            <h2 class="productos-categoria-title">OFERTAS</h2>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+                <?php foreach ($ofertas as $oferta) { ?>
+
+                    <div class="col">
+                        <article class="producto-card">
+
+                            <!-- Imagen y precio -->
+                            <div class="producto-img-wrapper">
+
+                                <img
+                                    class="producto-img"
+                                    src="public/img/productos/<?= htmlspecialchars($oferta->getImagen() ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    alt="<?= htmlspecialchars($oferta->getNombre(), ENT_QUOTES, 'UTF-8') ?>"
+                                    onerror="this.onerror=null; this.src='public/img/sin-imagen.webp';"
+                                >
+
+                                <span class="producto-precio">
+                                    <?= number_format((float) $oferta->getValor(), 2, ',', '.') ?> €
+                                </span>
+
+                            </div>
+
+                            <!-- Información de la oferta -->
+                            <div class="producto-card-body">
+
+                                <h3 class="producto-nombre">
+                                    <?= htmlspecialchars($oferta->getNombre(), ENT_QUOTES, 'UTF-8') ?>
+                                </h3>
+
+                                <div class="producto-estado">
+                                    <span class="estado-activo">
+                                        Oferta disponible
+                                    </span>
+                                </div>
+
+                                <!-- Acciones -->
+                                <div class="producto-acciones">
+
+                                    <a
+                                        class="btn-producto-ver"
+                                        href="?controller=producto&action=showOferta&id=<?= (int) $oferta->getId() ?>"
+                                    >
+                                        Ver producto
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    </div>
+
+                <?php } ?>
+
+            </div>
+
+        </section>
+
+    <?php } ?>
 
     <?php if (empty($productos)) { ?>
 

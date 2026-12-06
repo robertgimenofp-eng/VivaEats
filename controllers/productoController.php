@@ -8,41 +8,35 @@ include_once("models/Snack.php");
 include_once("models/Bebida.php");
 include_once("models/producto.php");
 include_once("models/IngredienteDAO.php");  
+include_once("models/OfertaDAO.php");
 
 class productoController
 {
-    // private const TALLAS_VALIDAS = ['XXL', 'XL', 'L', 'M', 'S'];
 
     public function index()
     {
         $productos = ProductoDAO::getAll();
+        $ofertas = OfertaDAO::getAll();
         $view = "views/productos/listado.php";
         include_once 'views/main.php';
     }
-
-    public function create()
+    public function showOferta()
     {
-        $view = "views/productos/create.php";
+        if (!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])) {
+            header('Location:?controller=producto');
+            exit;
+        }
+
+        $oferta = OfertaDAO::getById((int) $_GET['id']);
+
+        if ($oferta === null) {
+            header('Location:?controller=producto');
+            exit;
+        }
+
+        $view = "views/productos/showOferta.php";
         include_once 'views/main.php';
     }
-
-    // public function store()
-    // {
-    //     $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
-    //     $talla = isset($_POST['talla']) ? $_POST['talla'] : '';
-    //     $precio = isset($_POST['precio']) ? $_POST['precio'] : '';
-
-    //     if ($nombre === '' || !in_array($talla, self::TALLAS_VALIDAS, true) || !is_numeric($precio) || $precio < 0) {
-    //         header('Location:?controller=producto&action=create');
-    //         exit;
-    //     }
-
-    //     $producto = new Camiseta($nombre, $talla, (float) $precio);
-    //     CamisetaDAO::store($producto);
-
-    //     header('Location:?controller=producto');
-    //     exit;
-    // }
 
     public function destroy()
     {

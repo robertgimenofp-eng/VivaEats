@@ -3,7 +3,7 @@
 include_once("models/ProductoDAO.php");
 include_once("models/producto.php");
 
-class AdminController
+class adminController
 {
     public function index()
     {

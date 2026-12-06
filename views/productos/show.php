@@ -52,13 +52,14 @@
             </div>
             <!-- Añadir al carrito -->
             <div class="producto-detalle-acciones">
-                <a
-                    href="#"
-                    class="btn-submit-orange <?= !$producto->getActivo() ? 'btn-carrito-deshabilitado' : '' ?>"
-                    <?= !$producto->getActivo() ? 'aria-disabled="true"' : '' ?>
-                >
-                    Añadir al carrito
-                </a>
+                <form action="?controller=carrito&action=add" method="POST">
+                    <input type="hidden" name="tipo" value="producto">
+                    <input type="hidden" name="id" value="<?= (int) $producto->getId() ?>">
+
+                    <button type="submit" class="btn-submit-orange">
+                        Añadir al carrito
+                    </button>
+                </form>
             </div>
 
         </div>
