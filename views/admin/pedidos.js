@@ -31,11 +31,6 @@ const gestorFiltrosPedidos = new FilterManager([]);
 // CARGAR PEDIDOS
 // ==========================================
 
-
-// ==========================================
-// CARGAR PEDIDOS
-// ==========================================
-
 function cargarPedidos() {
 
     fetch(urlAPI)
@@ -122,6 +117,7 @@ function mostrarPedidos(listaPedidos) {
         // Estado
         const tdEstado = document.createElement("td");
 
+        // Creamos un select para cambiar el estado del pedido
         const selectEstado = document.createElement("select");
         selectEstado.classList.add("selectEstadoPedido");
         selectEstado.dataset.id = p.id;
@@ -135,14 +131,14 @@ function mostrarPedidos(listaPedidos) {
             "entregado",
             "cancelado"
         ];
-
+        // por cada estado, creamos una opción en el select
         estados.forEach(estado => {
 
             const opcion = document.createElement("option");
 
             opcion.value = estado;
             opcion.textContent =
-                estado.charAt(0).toUpperCase() + estado.slice(1);
+                estado.charAt(0).toUpperCase() + estado.slice(1); // Mayuscula primera letra
 
             if (estado === p.estado) {
                 opcion.selected = true;
@@ -158,19 +154,19 @@ function mostrarPedidos(listaPedidos) {
         // Subtotal
         const tdSubtotal = document.createElement("td");
         tdSubtotal.textContent =
-            Number(p.subtotal).toFixed(2) + " €";
+            Number(p.subtotal).toFixed(2) + " €"; // Formateamos a 2 decimales
         tr.appendChild(tdSubtotal);
 
         // Descuento
         const tdDescuento = document.createElement("td");
         tdDescuento.textContent =
-            Number(p.descuento).toFixed(2) + " €";
+            Number(p.descuento).toFixed(2) + " €"; // Formateamos a 2 decimales
         tr.appendChild(tdDescuento);
 
         // Total
         const tdTotal = document.createElement("td");
         tdTotal.textContent =
-            Number(p.total).toFixed(2) + " €";
+            Number(p.total).toFixed(2) + " €"; // Formateamos a 2 decimales
         tr.appendChild(tdTotal);
 
         // Estado del pago
@@ -291,7 +287,7 @@ tablaPedidos.addEventListener("click", e => {
     }
 
     if (boton.dataset.action === "detalles") {
-        cargarDetallesPedido(boton.dataset.id);
+        cargarDetallesPedido(boton.dataset.id); // carga el pedido seleccionado
     }
 
 });
@@ -313,7 +309,7 @@ botonCerrarDetalles.addEventListener("click", () => {
 // MODIFICAR ESTADO DEL PEDIDO
 // ==========================================
 
-tablaPedidos.addEventListener("change", e => {
+tablaPedidos.addEventListener("change", e => { 
 
     if (!e.target.classList.contains("selectEstadoPedido")) {
         return;
@@ -331,7 +327,7 @@ tablaPedidos.addEventListener("change", e => {
         },
         body: JSON.stringify({
             id: id,
-            estado: select.value
+            estado: select.value 
         })
     })
     .then(respuesta => respuesta.json())
@@ -344,7 +340,7 @@ tablaPedidos.addEventListener("change", e => {
             return;
         }
 
-        select.dataset.estadoAnterior = select.value;
+        select.dataset.estadoAnterior = select.value; // Actualizamos el estado anterior al nuevo
 
         alert("Estado actualizado correctamente");
 
@@ -368,13 +364,13 @@ tablaPedidos.addEventListener("change", e => {
 
 tablaLineasPedido.addEventListener("click", e => {
 
-    const boton = e.target.closest("button");
+    const boton = e.target.closest("button"); // Botón de eliminar creado en la tabla de detalles
 
     if (!boton || boton.dataset.action !== "eliminar") {
         return;
     }
 
-    const detalleId = boton.dataset.detalleId;
+    const detalleId = boton.dataset.detalleId; // ID del detalle a eliminar
 
     if (!confirm("¿Quieres eliminar este artículo del pedido?")) {
         return;
@@ -416,7 +412,7 @@ tablaLineasPedido.addEventListener("click", e => {
 
 
 // ==========================================
-// CARGAR PRODUCTOS Y OFERTAS DISPONIBLES
+// CARGAR PRODUCTOS Y OFERTAS DISPONIBLES PARA AÑADIR A UN PEDIDO
 // ==========================================
 
 // Productos

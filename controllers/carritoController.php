@@ -71,7 +71,7 @@ class carritoController
             $idsExtra = $_POST['ingredientes_extra'] ?? [];
             $idsQuitados = $_POST['ingredientes_quitados'] ?? [];
 
-            foreach (array_unique(array_map('intval', $idsExtra)) as $ingredienteId) {
+            foreach (array_unique(array_map('intval', $idsExtra)) as $ingredienteId) { //por cada ingrediente extra seleccionado, comprobamos que exista y esté activo
                 if ($ingredienteId <= 0) {
                     continue;
                 }
@@ -97,12 +97,12 @@ class carritoController
 
         // Una clave distinta permite tener el mismo producto con personalizaciones diferentes.
         $personalizacion = [
-            'extra' => array_column($ingredientesExtra, 'id'),
+            'extra' => array_column($ingredientesExtra, 'id'), 
             'quitados' => $ingredientesQuitados
         ];
         $clave = $tipo . '_' . $id . '_' . substr(hash('sha256', json_encode($personalizacion)), 0, 12);
 
-        // Si ya existe, aumentamos la cantidad.
+        // Si ya existe uno identico, aumentamos la cantidad sino lo añadimos separadamente.
         if (isset($_SESSION['carrito'][$clave])) {
             $_SESSION['carrito'][$clave]['cantidad']++;
         } else {

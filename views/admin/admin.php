@@ -126,7 +126,7 @@
                 <label for="filtrarEstado">Filtrar por estado:</label>
                 <select id="filtrarEstado">
                     <option value="">Todos los estados</option>
-                    <option value="pendiente">Pendiente</option>
+                    <option value="pendiente">Pendiente</option> 
                     <option value="confirmado">Confirmado</option>
                     <option value="preparando">Preparando</option>
                     <option value="enviado">Enviado</option>

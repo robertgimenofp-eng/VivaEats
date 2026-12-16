@@ -78,7 +78,7 @@ class pedidoController
             
             case 'POST':
 
-                $datos = json_decode(file_get_contents("php://input"), true);
+                $datos = json_decode(file_get_contents("php://input"), true); // Decodificar el JSON recibido mediante HTTP POST
 
                 if (
                     !isset($datos['pedido_id']) ||
@@ -129,7 +129,7 @@ class pedidoController
 
             case 'PUT':
 
-                $datos = json_decode(file_get_contents("php://input"), true);
+                $datos = json_decode(file_get_contents("php://input"), true); 
 
                 if (!isset($datos['id']) || !isset($datos['estado'])) {
                     http_response_code(400);

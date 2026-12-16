@@ -284,7 +284,7 @@ class PedidoDAO
     }
 
     public static function agregarDetalle($pedidoId, $tipo, $id, $cantidad)
-    {
+    { 
         $con = DataBase::connect();
 
         // Obtener los datos del producto o de la oferta
