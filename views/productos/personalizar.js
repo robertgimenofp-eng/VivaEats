@@ -17,12 +17,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Función para calcular el precio de los ingredientes adicionales
     function calcularPrecioExtras() { 
-        //Guardamos el precio de los ingredientes adicionales
+
         let precioExtras = 0; 
 
         //Recorremos los ingredientes que se han añadido
-        listaActuales.querySelectorAll(".ingrediente-item").forEach(function (ingrediente) { // Recorre los ingredientes actualmente seleccionados.
-            //Sumamos el precio de cada ingrediente al precio total
+        listaActuales.querySelectorAll(".ingrediente-item").forEach(function (ingrediente) { 
+            
             precioExtras += parseFloat(ingrediente.dataset.precio) || 0;
         }) 
         return precioExtras; 
@@ -42,24 +42,24 @@ document.addEventListener("DOMContentLoaded", function () {
     function guardarPersonalizacion() { 
         personalizacionIngredientes.innerHTML = ""; // Elimina campos ocultos anteriores para no enviar selecciones duplicadas.
 
-        listaActuales.querySelectorAll(".ingrediente-item[data-precio]:not([data-precio=\"0\"])") // Selecciona los ingredientes con precio distinto de cero que están en la lista actual.
+        listaActuales.querySelectorAll(".ingrediente-item[data-precio]:not([data-precio=\"0\"])") // Selecciona los ingredientes con precio distinto de cero
             .forEach(function (ingrediente) { 
                 const input = document.createElement("input"); // Crea un campo de formulario que no se verá en pantalla.
                 input.type = "hidden"; 
                 input.name = "ingredientes_extra[]"; // Usa un nombre de array para que PHP reciba todos los extras.
                 input.value = ingrediente.dataset.id; 
                 personalizacionIngredientes.appendChild(input); 
-            }); // Termina de preparar los campos de los extras.
+            }); 
 
         listaActuales.querySelectorAll(".ingrediente-item[data-precio=\"0\"]") // Localiza los ingredientes base todavía presentes en la lista actual.
             .forEach(function () {}); //no hace nada
 
-        listaDisponibles.querySelectorAll(".ingrediente-item[data-precio=\"0\"]") // Selecciona ingredientes base que se movieron a la lista de disponibles, es decir, se quitaron.
-            .forEach(function (ingrediente) { // Procesa cada ingrediente base eliminado del producto.
+        listaDisponibles.querySelectorAll(".ingrediente-item[data-precio=\"0\"]") // Selecciona ingredientes quitados del producto
+            .forEach(function (ingrediente) { 
                 const input = document.createElement("input"); // Crea un campo oculto para enviar la selección al servidor.
                 input.type = "hidden"; 
                 input.name = "ingredientes_quitados[]"; // Indica que el campo contiene un ingrediente que se ha quitado.
-                input.value = ingrediente.dataset.id; // Guarda el identificador del ingrediente quitado.
+                input.value = ingrediente.dataset.id; 
                 personalizacionIngredientes.appendChild(input); 
             }); 
     }
@@ -74,20 +74,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
             //Evitamos añadir el mismo ingrediente dos veces
             if(listaActuales.querySelector(`[data-id="${ingrediente.dataset.id}"]`)){ // Comprueba si ese identificador ya aparece en la lista seleccionada.
-                return; // Sale del callback para no duplicar el ingrediente.
+                return;
             }
             // Contamos los ingredientes extra que ya se han añadido.
-            const ingredientesExtras = listaActuales.querySelectorAll( // Busca los extras seleccionados para comprobar el límite permitido.
+            const ingredientesExtras = listaActuales.querySelectorAll( 
                 '.ingrediente-item[data-precio]:not([data-precio="0"])' // Excluye los ingredientes base de precio cero.
             ); 
 
             // Comprobamos si hemos llegado al límite de 3.
-            if (ingredientesExtras.length >= 3) { // Impide añadir un cuarto ingrediente extra.
+            if (ingredientesExtras.length >= 3) { 
                 alert("Solo puedes añadir un máximo de 3 ingredientes extra.");
                 return;
             } 
             //Movemos el ingrediente a la lista de actuales.
-            const boton = ingrediente.querySelector("button"); // Obtiene el botón del ingrediente para cambiar su acción y etiqueta.
+            const boton = ingrediente.querySelector("button"); // Obtenemos el botón del ingrediente
 
             boton.textContent = "Quitar"; 
             boton.classList.remove("btn-ingrediente-anadir"); 
@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function () {
             //Si pulsamos el boton de quitar
             const ingrediente = event.target.closest(".ingrediente-item"); // Busca el bloque del ingrediente que se va a retirar.
             //Movemos el ingrediente a la lista de disponibles.
-            const boton = ingrediente.querySelector("button"); // Obtiene el botón de ese bloque para devolverlo a su estado inicial.
+            const boton = ingrediente.querySelector("button"); 
 
             boton.textContent = "Añadir"; // Cambia el texto para permitir volver a seleccionar el ingrediente.
             boton.classList.remove("btn-ingrediente-quitar"); 
